@@ -1,0 +1,8 @@
+{
+  "name": "transitgo-workspace",
+  "private": true,
+  "scripts": {
+    "dev": "python -m backend.serve",
+    "build": "npm --prefix frontend run build"
+  }
+}

@@ -1,0 +1,5 @@
+// Pure helpers retained for checksum/signing regression checks; no framework configuration plugins.
+const distributionSha='2ab2958f2a1e51120c326cad6f385153bb11ee93b3c216c5fccebfdfbb7ec6cb';
+function pinDistribution(text){if(!text.includes('gradle-9.4.1-bin.zip'))throw Error('Gradle version changed; verify checksum.');return text.replace(/^distributionSha256Sum=.*\r?\n?/m,'').trimEnd()+'\ndistributionSha256Sum='+distributionSha+'\n';}
+function hardenGradle(text){if(text.includes('// TRANSITGO_DEVELOPMENT_SIGNING'))return text;const section=/release \{([\s\S]*?)def enableShrinkResources/;if(!section.test(text))throw Error('Unsupported release template.');return text.replace(section,block=>{if(!block.includes('signingConfig signingConfigs.debug'))throw Error('Signing template changed.');return block.replace('signingConfig signingConfigs.debug',"// TRANSITGO_DEVELOPMENT_SIGNING\n if (findProperty('transitgo.devRelease') == 'true') { signingConfig signingConfigs.debug }");});}
+module.exports={pinDistribution,hardenGradle};

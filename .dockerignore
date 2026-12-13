@@ -1,0 +1,14 @@
+**/node_modules
+**/.env
+**/.env.*
+!**/.env.example
+**/__pycache__
+**/*.sqlite*
+**/.pytest_cache
+**/dist
+evidence
+docs/screenshots
+data/hyderabad.zip
+data/tgsrtc-gtfs.zip
+data/routing-index
+data/geometry-index

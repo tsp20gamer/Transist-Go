@@ -1,0 +1,900 @@
+.planner {
+  top: 28px;
+  bottom: 68px;
+  width: 438px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 26px;
+  scrollbar-width: thin;
+  border-radius: 24px;
+  z-index: 6;
+}
+.planner-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.planner-heading .eyebrow {
+  font-size: 9px;
+  letter-spacing: 1.6px;
+  color: var(--accent);
+}
+.planner h1 {
+  font-size: 33px;
+  line-height: 1.13;
+  font-weight: 650;
+  letter-spacing: -1.3px;
+  margin: 13px 0 19px;
+}
+.planner h1 em {
+  color: var(--accent);
+  font-style: normal;
+}
+.planner-symbol {
+  width: 60px;
+  height: 60px;
+  background: var(--soft);
+  color: var(--accent);
+  border-radius: 21px;
+  display: grid;
+  place-items: center;
+  transform: rotate(-8deg);
+}
+.planner-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 10px;
+  color: var(--muted);
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+}
+.planner-toolbar > span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.planner-toolbar i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #0b9270;
+}
+.planner-toolbar button {
+  font-size: 10px;
+  min-height: 30px;
+  padding: 0;
+}
+.planner-fields {
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  padding: 3px 12px;
+  background: var(--paper);
+}
+.planner-field {
+  position: relative;
+  display: grid;
+  grid-template-columns: 22px 1fr 35px;
+  align-items: center;
+  min-height: 65px;
+}
+.planner-field + .planner-field {
+  border-top: 1px solid var(--line);
+}
+.planner-field label {
+  display: flex;
+  color: var(--accent);
+  align-items: center;
+}
+.planner-field label > span:last-child:not(.origin-dot) {
+  position: absolute;
+  top: 9px;
+  left: 30px;
+  font-size: 8px;
+  letter-spacing: 1px;
+  color: var(--muted);
+  font-weight: 700;
+}
+.origin-dot {
+  width: 11px;
+  height: 11px;
+  border: 3px solid var(--accent);
+  border-radius: 50%;
+  margin-left: 3px;
+}
+.planner-field input {
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 12px;
+  padding: 18px 4px 0 8px;
+  width: 100%;
+  height: 60px;
+  text-overflow: ellipsis;
+}
+.planner-field > button {
+  width: 35px;
+  min-height: 44px;
+  color: var(--muted);
+  padding: 0;
+}
+.planner-suggestions {
+  position: absolute;
+  z-index: 11;
+  top: 100%;
+  left: -1px;
+  right: -1px;
+  max-height: 290px;
+  overflow: auto;
+  background: var(--paper);
+  box-shadow: 0 15px 35px #122d3e30;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.planner-suggestions > button {
+  width: 100%;
+  padding: 11px;
+  justify-content: flex-start;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  color: var(--accent);
+}
+.planner-suggestions > button > span {
+  flex: 1;
+}
+.planner-suggestions b {
+  display: block;
+  font-size: 12px;
+  font-weight: 550;
+  color: var(--ink);
+}
+.planner-suggestions small {
+  display: block;
+  font-size: 9px;
+  color: var(--muted);
+  margin-top: 3px;
+}
+.planner-places {
+  display: flex;
+  gap: 7px;
+  margin: 11px 0 14px;
+  align-items: center;
+}
+.planner-places > div {
+  display: flex;
+  border: 1px solid var(--line);
+  border-radius: 25px;
+  align-items: center;
+}
+.planner-places button {
+  font-size: 11px;
+  min-height: 35px;
+  padding: 0 9px;
+  gap: 5px;
+}
+.planner-places > div > button + button {
+  border-left: 1px solid var(--line);
+  padding: 0 8px;
+}
+.planner-places > button {
+  margin-left: auto;
+  color: var(--accent);
+}
+.planner-time {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.planner select,
+.planner-time input {
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 10px 7px;
+  color: var(--ink);
+  font-size: 11px;
+  min-width: 0;
+  min-height: 42px;
+}
+.planner-time select {
+  flex: 1;
+}
+.planner-time input {
+  max-width: 210px;
+  flex: 1.5;
+}
+.planner-options {
+  margin: 5px 0 12px;
+}
+.planner summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  list-style: none;
+  font-size: 10px;
+  color: var(--muted);
+  min-height: 32px;
+}
+.planner summary::-webkit-details-marker {
+  display: none;
+}
+.planner-options > div {
+  display: flex;
+  gap: 9px;
+  padding: 8px 0;
+}
+.planner-options label {
+  font-size: 9px;
+  flex: 1;
+  color: var(--muted);
+}
+.planner-options select {
+  display: block;
+  width: 100%;
+  margin-top: 5px;
+}
+.planner-search {
+  width: 100%;
+  height: 49px;
+  border-radius: 12px;
+  background: var(--accent);
+  color: white;
+  font-size: 13px;
+  box-shadow: 0 5px 16px #087f661e;
+  font-weight: 600;
+  justify-content: center;
+}
+.planner-search:disabled {
+  opacity: 0.7;
+}
+.planner-search > svg:last-child {
+  margin-left: auto;
+}
+.planner-search > svg:first-child {
+  margin-right: auto;
+}
+.planner-message {
+  padding: 12px;
+  background: var(--soft);
+  font-size: 11px;
+  line-height: 1.6;
+  border-radius: 10px;
+  margin: 12px 0;
+  overflow-wrap: anywhere;
+}
+.planner-message.error {
+  color: #b44a32;
+  background: #fff0eb;
+}
+.planner-intro {
+  margin-top: 28px;
+  padding: 22px;
+  border-radius: 16px;
+  background: #132e36;
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+}
+.planner-intro::after {
+  content: "";
+  width: 150px;
+  height: 150px;
+  border: 1px solid #5ed7b42c;
+  position: absolute;
+  border-radius: 50%;
+  right: -80px;
+  top: 10px;
+  pointer-events: none;
+}
+.planner-intro .eyebrow {
+  color: #82d8b7;
+  font-size: 8px;
+  letter-spacing: 1px;
+}
+.planner-intro h3 {
+  font-size: 23px;
+  line-height: 1.2;
+  font-weight: 550;
+  letter-spacing: -0.6px;
+  margin: 15px 0 12px;
+}
+.planner-intro p {
+  font-size: 11px;
+  line-height: 1.7;
+  color: #b4c7c2;
+  margin: 0 0 20px;
+  max-width: 245px;
+}
+.planner-capabilities {
+  display: flex;
+  gap: 15px;
+  font-size: 8px;
+  color: #b5d6c9;
+}
+.planner-capabilities span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.planner-recent {
+  border-top: 1px solid #fff2;
+  margin-top: 20px;
+  padding-top: 15px;
+}
+.planner-recent > b {
+  font-size: 10px;
+  font-weight: 500;
+  color: #a9c8ba;
+}
+.planner-recent button {
+  display: flex;
+  width: 100%;
+  font-size: 10px;
+  text-align: left;
+  padding: 10px 0;
+  gap: 10px;
+}
+.planner-recent button span {
+  flex: 1;
+}
+.planner-recent small {
+  display: block;
+  color: #a9c8ba;
+  font-size: 9px;
+  margin-top: 3px;
+}
+.planner-results {
+  margin-top: 25px;
+}
+.planner-results-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 0 12px;
+}
+.planner-results h2 {
+  font-size: 17px;
+  letter-spacing: -0.4px;
+  margin: 0;
+}
+.planner-results-title > span {
+  font-size: 9px;
+  color: var(--muted);
+}
+.journey-card {
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  margin: 11px 0;
+  overflow: hidden;
+  background: var(--paper);
+}
+.journey-card.chosen {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px #087f6610;
+}
+.journey-overview {
+  padding: 16px;
+  width: 100%;
+  display: block;
+  text-align: left;
+}
+.journey-card-top {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.journey-card-top > b {
+  font-size: 24px;
+  letter-spacing: -0.8px;
+}
+.journey-card-top > span {
+  font-size: 10px;
+  color: var(--muted);
+}
+.journey-card-top > small {
+  font-size: 7px;
+  padding: 4px 5px;
+  background: var(--soft);
+  color: var(--accent);
+  border-radius: 4px;
+  margin-left: auto;
+  letter-spacing: 0.5px;
+  font-weight: 700;
+}
+.journey-times {
+  font-size: 12px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin: 8px 0 13px;
+}
+.journey-times > small {
+  margin-left: auto;
+  font-size: 9px;
+  color: var(--muted);
+}
+.journey-routes {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.journey-routes > span {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+  font-size: 10px;
+  background: var(--soft);
+  color: var(--accent);
+  padding: 6px 8px;
+  border-radius: 6px;
+}
+.journey-card-meta {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 8px;
+  color: var(--muted);
+  margin-top: 13px;
+}
+.journey-card-meta > span {
+  margin-left: auto;
+}
+.journey-itinerary {
+  border-top: 1px solid var(--line);
+  padding: 16px;
+}
+.journey-duration-breakdown {
+  display: flex;
+  justify-content: space-between;
+  background: var(--soft);
+  border-radius: 9px;
+  padding: 10px;
+  margin-bottom: 20px;
+  gap: 5px;
+}
+.journey-duration-breakdown span {
+  font-size: 8px;
+  color: var(--muted);
+}
+.journey-duration-breakdown b {
+  display: block;
+  color: var(--ink);
+  font-size: 11px;
+  margin-top: 4px;
+}
+.journey-leg-stop {
+  display: flex;
+  gap: 9px;
+  align-items: flex-start;
+  font-size: 11px;
+}
+.journey-leg-stop > i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  margin-top: 4px;
+  flex-shrink: 0;
+}
+.journey-leg-stop > b {
+  font-size: 10px;
+  min-width: 57px;
+}
+.journey-leg-stop > span {
+  font-size: 11px;
+  line-height: 1.4;
+}
+.journey-leg-stop small {
+  display: block;
+  font-size: 8px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+.journey-leg-ride {
+  margin: 8px 0 8px 3px;
+  padding: 8px 0 8px 12px;
+  border-left: 2px solid var(--accent);
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+}
+.journey-leg-ride > span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--accent);
+}
+.journey-leg-ride > small {
+  font-size: 9px;
+  color: var(--muted);
+}
+.journey-live {
+  font-size: 9px;
+  color: var(--muted);
+  margin: 9px 0 15px;
+  padding-left: 17px;
+  line-height: 1.5;
+}
+.journey-transfer {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  background: var(--soft);
+  padding: 10px;
+  border-radius: 8px;
+  font-size: 9px;
+  margin: 10px 0 15px;
+  color: var(--accent);
+}
+.journey-confidence,
+.planner-data p {
+  font-size: 9px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+.journey-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+  border-top: 1px solid var(--line);
+  padding-top: 5px;
+}
+.journey-actions button {
+  font-size: 10px;
+  color: var(--accent);
+  min-height: 42px;
+  padding: 0;
+}
+.journey-intermediate {
+  border-top: 1px solid var(--line);
+}
+.journey-intermediate p {
+  font-size: 10px;
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+  line-height: 1.6;
+}
+.journey-intermediate small {
+  font-size: 9px;
+}
+.planner-empty {
+  text-align: center;
+  padding: 35px 10px;
+  color: var(--muted);
+}
+.planner-empty > svg {
+  color: var(--accent);
+}
+.planner-empty h3 {
+  font-size: 16px;
+  font-weight: 550;
+  color: var(--ink);
+}
+.planner-empty p {
+  font-size: 11px;
+  line-height: 1.7;
+}
+.planner-data {
+  border-top: 1px solid var(--line);
+  margin-top: 20px;
+  padding-top: 9px;
+}
+.planner-data a {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10px;
+  color: var(--accent);
+}
+.planner-active .topbar {
+  left: 735px;
+}
+.planner-active .topbar .search-wrap {
+  display: none;
+}
+.planner-active .map-status {
+  left: 735px;
+  top: 105px;
+}
+.planner-active .map-footer {
+  left: 735px;
+}
+.planner-active .map-tools {
+  top: 220px;
+}
+.planner-active .leaflet-control-zoom {
+  margin-top: 90px;
+}
+.planner-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid #fff6;
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: planner-spin 0.8s linear infinite;
+}
+@keyframes planner-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.mobile-local-shortcut {
+  display: none;
+}
+.planner-compact {
+  bottom: auto;
+  padding-bottom: 12px;
+}
+.planner-compact .planner-heading h1 {
+  font-size: 25px;
+}
+.planner-compact .planner-toolbar {
+  margin-bottom: 0;
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+.mobile-local-entry {
+  display: none !important;
+}
+@media (min-width: 761px) and (max-width: 1100px) {
+  .planner {
+    left: 220px;
+    width: 400px;
+  }
+  .planner-active .topbar,
+  .planner-active .map-status,
+  .planner-active .map-footer {
+    left: 650px;
+  }
+  .planner-active .map-status {
+    max-width: 200px;
+  }
+  .planner-active .map-footer {
+    max-width: 300px;
+  }
+}
+@media (max-width: 760px) {
+  .planner {
+    left: 12px;
+    right: 12px;
+    top: 145px;
+    bottom: 96px;
+    width: auto;
+    padding: 20px;
+    border-radius: 23px;
+    max-height: none;
+  }
+  .planner h1 {
+    font-size: 28px;
+    line-height: 1.08;
+    margin: 10px 0 15px;
+  }
+  .planner-symbol {
+    width: 49px;
+    height: 49px;
+    border-radius: 16px;
+  }
+  .planner-heading .eyebrow {
+    font-size: 8px;
+  }
+  .planner-toolbar {
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+  }
+  .planner-active .topbar {
+    left: 18px;
+    right: 18px;
+    top: 15px;
+  }
+  .planner-active .topbar .mobile-logo {
+    width: auto;
+    margin-right: auto;
+  }
+  .planner-active .city-switch {
+    height: 36px;
+    min-height: 36px;
+    font-size: 10px;
+    padding: 0 9px;
+    max-width: 120px;
+  }
+  .planner-active .settings-shortcut {
+    right: 0;
+  }
+  .planner-active .map-status {
+    left: 20px;
+    top: 68px;
+    font-size: 8px;
+  }
+  .planner-active .map-tools {
+    top: 100px;
+    right: 18px;
+    flex-direction: row;
+    gap: 6px;
+  }
+  .planner-active .map-tools > button {
+    width: 32px;
+    min-height: 32px;
+    height: 32px;
+  }
+  .planner-active .map-tools svg {
+    width: 17px;
+  }
+  .planner-active .map-footer {
+    left: 16px;
+    bottom: 77px;
+  }
+  .planner-active .leaflet-control-zoom {
+    margin-top: 65px;
+    margin-right: 18px;
+  }
+  .planner-field {
+    min-height: 61px;
+  }
+  .planner-field input {
+    height: 58px;
+    font-size: 12px;
+  }
+  .planner-places {
+    gap: 4px;
+  }
+  .planner-places button {
+    font-size: 10px;
+    padding: 0 8px;
+    min-height: 39px;
+  }
+  .planner-time input {
+    max-width: 200px;
+    font-size: 10px;
+    padding: 8px 5px;
+  }
+  .planner-time select {
+    font-size: 10px;
+    padding: 8px 4px;
+  }
+  .planner-intro {
+    margin-top: 20px;
+    padding: 20px;
+  }
+  .planner-intro h3 {
+    font-size: 22px;
+  }
+  .planner-compact {
+    bottom: auto;
+    top: auto;
+    bottom: 100px;
+    max-height: 175px;
+  }
+  .planner-active .maplibregl-ctrl-top-right {
+    top: 60px !important;
+  }
+  .mobile-local-shortcut {
+    display: inline-flex;
+    background: var(--paper);
+    border-radius: 10px;
+    font-size: 10px;
+    min-height: 36px;
+    padding: 0 9px;
+  }
+  .planner-active .settings-shortcut {
+    position: relative;
+    top: auto;
+    right: auto;
+    min-height: 36px;
+    width: 36px;
+    height: 36px;
+  }
+  .planner-active .topbar {
+    flex-wrap: nowrap;
+    align-items: center;
+  }
+  .planner-active .mobile-logo b {
+    font-size: 18px;
+  }
+  .planner-active .mobile-logo svg {
+    width: 18px;
+  }
+  .planner-places .is-active {
+    background: var(--soft);
+    border-radius: 20px;
+  }
+  .journey-card-top > b {
+    font-size: 22px;
+  }
+  .journey-card-top > span {
+    font-size: 9px;
+  }
+  .journey-card-top > small {
+    font-size: 6px;
+  }
+  .journey-routes > span {
+    font-size: 9px;
+  }
+  .planner-time {
+    flex-wrap: wrap;
+  }
+  .planner-search {
+    min-height: 48px;
+  }
+  .planner-options summary {
+    min-height: 38px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .planner-spinner {
+    animation: none;
+  }
+}
+@media (max-width: 760px) {
+  .planner button,
+  .planner summary {
+    min-height: 44px;
+  }
+  .planner-field {
+    grid-template-columns: 22px 1fr 44px;
+  }
+  .planner-field > button {
+    width: 44px;
+  }
+  .planner-places button {
+    min-height: 44px;
+  }
+  .planner-places > div > button + button {
+    min-width: 38px;
+  }
+  .planner-active .map-tools > button {
+    width: 40px;
+    min-height: 44px;
+    height: 44px;
+  }
+  .planner-active .map-tools {
+    top: 95px;
+  }
+  .planner-active .leaflet-control-zoom {
+    margin-top: 65px;
+  }
+  .planner-places {
+    flex-wrap: wrap;
+  }
+  .planner-places > button {
+    margin-left: 0;
+  }
+  .planner-compact .planner-toolbar {
+    padding: 0;
+  }
+  .planner-compact {
+    max-height: 200px;
+  }
+}
+
+.journey-routes > span {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.journey-leg-ride > span {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.journey-leg-ride > small {
+  flex-shrink: 0;
+}
+.journey-endpoints {
+  font-size: 9px;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 12px;
+  line-height: 1.5;
+}
+.journey-endpoints svg {
+  flex-shrink: 0;
+}
+@media(max-width:760px){.planner-places>div>button+button{min-width:44px}}

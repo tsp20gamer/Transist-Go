@@ -1,0 +1,27 @@
+frontend/node_modules/
+frontend/dist/
+frontend/*.tsbuildinfo
+__pycache__/
+.pytest_cache/
+.env
+data/*.sqlite*
+data/realtime-cache.sqlite*
+data/routing-index/
+data/geometry-index/
+
+# Local credentials, signing artifacts and runtime state
+.env
+.env.*
+!.env.example
+*.keystore
+*.jks
+*.pem
+*.p12
+*.key
+*.apk
+*.aab
+*.sqlite*
+*.db
+local.properties
+key.properties
+node_modules/

@@ -1,0 +1,10 @@
+import {useState} from 'react';
+function capture(){
+ const nav=performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming|undefined;
+ const rows=performance.getEntriesByType('resource') as PerformanceResourceTiming[];
+ const groups:Record<string,{requests:number,transfer_bytes:number,encoded_body_bytes:number,opaque_or_unmeasured:number}>={};
+ for(const r of rows){const url=new URL(r.name,location.href);const key=url.origin!==location.origin?'External maps/resources':url.pathname.startsWith('/api/')?'API':url.pathname.endsWith('.js')?'JavaScript':url.pathname.endsWith('.css')?'CSS':'Other';const g=groups[key]||={requests:0,transfer_bytes:0,encoded_body_bytes:0,opaque_or_unmeasured:0};g.requests++;g.transfer_bytes+=r.transferSize;g.encoded_body_bytes+=r.encodedBodySize;if(!r.transferSize&&!r.encodedBodySize&&!r.decodedBodySize)g.opaque_or_unmeasured++;}
+ const heap=(performance as Performance & {memory?:{usedJSHeapSize:number}}).memory?.usedJSHeapSize;
+ return {navigation_transfer_bytes:nav?.transferSize??null,dom_interactive_ms:nav?Math.round(nav.domInteractive):null,load_event_ms:nav?Math.round(nav.loadEventEnd):null,first_contentful_paint_ms:Math.round(performance.getEntriesByName('first-contentful-paint')[0]?.startTime||0),measured_resource_transfer_bytes:rows.reduce((s,r)=>s+r.transferSize,0),total_measured_transfer_bytes:(nav?.transferSize||0)+rows.reduce((s,r)=>s+r.transferSize,0),groups,used_js_heap_bytes:heap??null,scope:'Current navigation and resources loaded so far, including deferred modules and visible map requests. Zero opaque sizes are unknown, not free. Browser caches can reduce transfer. No private URLs, location or tokens exported.'};
+}
+export default function LoadingDiagnostics(){const [data,setData]=useState(capture);return <section aria-label="Browser loading diagnostics"><h3>Loading & memory</h3><p>Measured on this browser. External resources can withhold byte counts. This is not an Android battery benchmark.</p><button onClick={()=>setData(capture)}>Measure current resources</button><pre style={{whiteSpace:'pre-wrap',fontSize:12}}>{JSON.stringify(data,null,2)}</pre></section>;}

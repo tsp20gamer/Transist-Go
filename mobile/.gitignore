@@ -1,0 +1,16 @@
+node_modules/
+.expo/
+dist-android/
+.env
+.env.local
+android/.gradle/
+android/local.properties
+android/**/build/
+*.keystore
+*.jks
+
+artifacts/
+device-results/
+
+eas-project.json
+credentials.json

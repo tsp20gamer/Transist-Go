@@ -1,0 +1,3 @@
+project_id = "transitgo-public"
+[functions.transitgo-live]
+verify_jwt = false

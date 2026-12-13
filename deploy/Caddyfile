@@ -1,0 +1,13 @@
+# Replace this placeholder only after hosting/domain approval. Not executed.
+bus.example.invalid {
+    encode zstd gzip
+    handle /api/* {
+        # Edge admission limits/WAF should use the verified client address.
+        reverse_proxy 127.0.0.1:3000
+    }
+    handle {
+        reverse_proxy 127.0.0.1:3000
+    }
+    header Strict-Transport-Security "max-age=31536000"
+    # Do not enable access logs with query strings or auth headers.
+}

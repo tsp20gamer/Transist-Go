@@ -1,0 +1,20 @@
+# Template only: no service has been created or deployed.
+services:
+  transitgo:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    ports: ["127.0.0.1:3000:3000"]
+    restart: unless-stopped
+    init: true
+    environment:
+      TRANSITGO_MODE: schedule
+      TRANSITGO_HISTORY_ENABLED: "0"
+      TRANSITGO_EXPERIMENTAL: "0"
+      TRANSITGO_REQUEST_LOGS: "1"
+    volumes: ["static-data:/app/data"]
+    mem_limit: 768m
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
+volumes:
+  static-data:

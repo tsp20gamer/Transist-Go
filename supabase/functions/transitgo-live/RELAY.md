@@ -1,0 +1,8 @@
+# TransitGo live viewport relay
+The active Edge Function is deployed under `transitgo-live`, with entry point `view.ts`. The older `index.ts` is the previous disabled staging implementation, not the live deployment.
+
+The live provider [publishes its GTFS-Realtime endpoint for apps to build on](https://reclaimchennai.city/); see [public API documentation, GTFS-Realtime fair use and attribution](https://api.reclaim.city/docs/). This design does **not** create a database mirror or retain vehicle data in hosted Postgres, and does not use unpublished or private endpoints. The app displays provider-reported positions only. Attribution: TGSRTC via reclaim.city. [Original live map](https://maps.reclaim.city/tgsrtc/).
+
+The Edge Function fetches only when a rider opens the map. Concurrent read requests share one fetch per warm Edge worker; refreshes are spaced by at least 30 seconds per worker, with no background polling, cron, cache persistence or database access. A worker holds only one transient sanitized view. Responses show up to 250 in-viewport fresh positions and do not expose upstream vehicle identifiers, registration numbers, driver information, trip history or rider coordinates. Raw upstream data is never returned or written at rest. Data outside the freshness window is absent. Vendor outages or a stale source produce no fresh positions rather than simulated buses.
+
+Deploy using `view.ts`, `relay.mjs` and `logic.mjs` with gateway JWT verification disabled for this read-only endpoint. No secrets or paid add-ons needed. The old ingest path remains closed. Test with `node --test relay.test.mjs`. To stop the display, redeploy the previous disabled staging entry point with no cron or feed enablement.

@@ -1,0 +1,53 @@
+apply plugin: 'com.android.application'
+apply plugin: 'org.jetbrains.kotlin.android'
+apply plugin: 'com.facebook.react'
+react {
+    hermesFlags = ['-O', '-output-source-map', '-Wno-undefined-variable']
+    entryFile = file('../../index.js')
+    autolinkLibrariesWithApp()
+}
+android {
+    namespace 'city.transitgo.app'
+    ndkVersion rootProject.ext.ndkVersion
+    buildToolsVersion rootProject.ext.buildToolsVersion
+    compileSdk rootProject.ext.compileSdkVersion
+    defaultConfig {
+        applicationId 'city.transitgo.app'
+        minSdkVersion rootProject.ext.minSdkVersion
+        targetSdkVersion rootProject.ext.targetSdkVersion
+        versionCode 12
+        versionName '0.9.4'
+        manifestPlaceholders = [appDisplayName: '@string/app_name']
+    }
+    signingConfigs {
+        debug {
+            storeFile file('debug.keystore')
+            storePassword 'android'
+            keyAlias 'androiddebugkey'
+            keyPassword 'android'
+        }
+    }
+    buildTypes {
+        debug { signingConfig signingConfigs.debug }
+        release {
+            if (findProperty('transitgo.locationCheck') == 'true') {
+                applicationIdSuffix '.mapstreetview'
+                versionNameSuffix '-location-test'
+                manifestPlaceholders.appDisplayName = 'TransitGo Street Test'
+            }
+            // Personal testing only. Default release is unsigned; no production key is created.
+            if (findProperty('transitgo.devRelease') == 'true') {
+                signingConfig signingConfigs.debug
+            }
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+    packagingOptions { jniLibs { useLegacyPackaging false } }
+}
+dependencies {
+    implementation('com.facebook.react:react-android')
+    implementation('com.facebook.react:hermes-android')
+    implementation('com.google.android.gms:play-services-location:21.0.1')
+}
