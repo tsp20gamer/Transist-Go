@@ -1,8 +1,8 @@
 # TransitGo — bare React Native Android app
 
-Current app: **0.9.0**, React Native 0.88.1 / React 19.3.0, Hermes, New Architecture, native MapLibre 11.5.1. Native source/build setup does not use Expo, EAS, Expo Go, a WebView or an account. The website/FastAPI backend remain separate and unchanged.
+Current app: **0.9.7**, React Native 0.88.1 / React 19.3.0, Hermes, New Architecture, native MapLibre 11.5.1. Native source/build setup does not use Expo, EAS, Expo Go, a WebView or an account. The website/FastAPI backend remain separate and unchanged.
 
-**Current verification:** TypeScript, native unit/component tests, local API integration and a standalone Hermes export pass. Android SDK/JDK prerequisites are missing in the assistant's build environment; no APK or device rendering is claimed until compilation succeeds. See `../docs/bare-native-report.md` and `../docs/bare-native-log.md`.
+**Current verification:** TypeScript, native unit/component tests, local API integration and a standalone Hermes export pass. Android SDK/JDK prerequisites are missing in the assistant's build environment; no APK or device rendering is claimed until compilation succeeds..
 
 ## Build on your Windows PC
 
@@ -39,7 +39,7 @@ Other targets: `npm run android:apk:debug` (requires Metro for JS), `npm run and
 
 ## Offline demonstration
 
-Default APK configuration opens the clearly labelled **OFFLINE DEMO · archived 26 Nov 2026 timetable**. It contains one real 90U/B trip excerpt (nine bus stops) and 36 forward direct scheduled stop pairs. It is not current service or proof that a bus operated.
+The offline demo is available as a clearly labelled **OFFLINE DEMO · archived 26 Nov 2026 timetable** (demo is not the default; `demoDefault` is false). It contains one real 90U/B trip excerpt (nine bus stops) and 36 forward direct scheduled stop pairs. It is not current service or proof that a bus operated.
 
 - Map: native offline canvas with supplied GTFS stop/shape geometry; no street tiles, GPS buses or tile downloads.
 - Planner: archived sample date/time is prefilled. Tap **Find bus journeys**, expand steps, view the shape and save a static reference. **Load archived sample journey** restores the example.
